@@ -1,6 +1,6 @@
 // The hover's two pictures: a meter per limit and the Loupe for the binding one.
 // Geometry only, no text (labels are hover text). Hover images can't read theme
-// variables, so colours are baked per theme kind; High Contrast swaps fills for
+// variables, so colors are baked per theme kind. High Contrast swaps fills for
 // outlines and hatching so no mark relies on a tint. Pure: no vscode, no Node.
 
 import type { LoupeVM, MeterVM, ThemeKind, Tone } from './types';
@@ -32,11 +32,11 @@ const f = (x: number) => String(Math.round(x * 100) / 100);
 const rect = (x: number, y: number, w: number, h: number, attrs: string) =>
   w > 0 && h > 0 ? `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" ${attrs}/>` : '';
 const fill = (c: string, o = 1) => (o < 1 ? `fill="${c}" fill-opacity="${o}"` : `fill="${c}"`);
-/** Many same-coloured rectangles as one path: a fraction of the bytes of a <rect> each. */
+/** Many same-colored rectangles as one path: a fraction of the bytes of a <rect> each. */
 const bars = (rs: [number, number, number, number][], attrs: string) =>
   rs.length ? `<path d="${rs.map(([x, y, w, h]) => `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}z`).join('')}" ${attrs}/>` : '';
 
-/** A 45° hatch of 1 px lines every 3 px, so a projection or a loose band reads without colour. */
+/** A 45° hatch of 1 px lines every 3 px, so a projection or a loose band reads without color. */
 const hatch = (id: string, c: string, o = 1) =>
   `<pattern id="${id}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="3" ${fill(c, o)}/></pattern>`;
 
@@ -51,7 +51,7 @@ function cut(a: number, b: number, h0: number, h1: number): [number, number][] {
   return ([[a, h0], [h1, b]] as [number, number][]).filter(([x, y]) => y - x >= 0.5);
 }
 
-const toneColour = (p: Palette, t: Tone) => (t === 'crit' ? p.crit : t === 'warn' ? p.warn : p.accent);
+const toneColor = (p: Palette, t: Tone) => (t === 'crit' ? p.crit : t === 'warn' ? p.warn : p.accent);
 
 // ───────────────────────────── meter, 96 × 10 ─────────────────────────────
 
@@ -64,7 +64,7 @@ export function meterSvg(m: MeterVM, theme: ThemeKind, p: Palette): string {
   const hc = isHc(theme);
   const W = 96, x0 = 1, span = 94;                      // interior of the 1 px outline
   const x = (v: number) => x0 + (span * Math.min(100, Math.max(0, v))) / 100;
-  const colour = toneColour(p, m.tone);
+  const color = toneColor(p, m.tone);
   const parts: string[] = [];
   parts.push(`<rect x="0.5" y="2.5" width="95" height="5" rx="2.5" ${hc ? 'fill="none"' : fill(p.accent, 0.16)} stroke="${p.ink}" stroke-opacity="${hc ? 1 : 0.45}"/>`);
 
@@ -73,14 +73,14 @@ export function meterSvg(m: MeterVM, theme: ThemeKind, p: Palette): string {
   const fx = Math.max(x0 + 2, x(m.fill));                // a sliver always shows, even at 0.1%
   const pieces = (a: number, b: number, attrs: string) => cut(a, b, ...hole).map(([s, e]) => rect(s, 3, e - s, 4, attrs)).join('');
   if (m.ghost) parts.push(pieces(fx, x(m.ghost[1]), 'fill="url(#g)"'));
-  parts.push(pieces(x0, fx, `${fill(colour)} rx="1"`));
+  parts.push(pieces(x0, fx, `${fill(color)} rx="1"`));
   if (mx !== undefined) parts.push(rect(mx, 0, 2, 10, `${fill(p.ink)} rx="1"`));
-  return svg(W, 10, m.ghost ? hatch('g', hc ? p.ink : colour, hc ? 1 : 0.85) : '', parts.join(''));
+  return svg(W, 10, m.ghost ? hatch('g', hc ? p.ink : color, hc ? 1 : 0.85) : '', parts.join(''));
 }
 
 // ───────────────────────────── the Loupe, 300 × 16 ─────────────────────────────
 
-/** Transparent space above and below the Loupe: it spaces the row and keeps it centred on its labels. */
+/** Transparent space above and below the Loupe: it spaces the row and keeps it centered on its labels. */
 export const LOUPE_PAD = 5;
 
 /**
@@ -101,7 +101,7 @@ function loupeBody(l: LoupeVM, theme: ThemeKind, p: Palette, W: number, H: numbe
   const range = Math.max(1e-9, l.to - l.from);
   const x = (v: number) => 1 + (298 * (Math.min(l.to, Math.max(l.from, v)) - l.from)) / range;
   const px = (v: number) => Math.round(x(v));
-  // A w-pixel-wide mark centred on v, on whole pixels so a 1 px stave doesn't blur across two.
+  // A w-pixel-wide mark centered on v, on whole pixels so a 1 px stave doesn't blur across two.
   const at = (v: number, w: number) => Math.min(W - w, Math.max(0, px(v) - Math.floor(w / 2)));
   const back: string[] = [], scale: string[] = [], front: string[] = [];
   const hatched = 'fill="url(#h)"';
@@ -145,8 +145,8 @@ function loupeBody(l: LoupeVM, theme: ThemeKind, p: Palette, W: number, H: numbe
   for (let i = 1; i < tenths; i++) {
     const v = l.from + i / 10;
     if (l.edges.some(e => Math.abs(e - v) < 1e-6)) continue;
-    const centre = i % 10 === 5;
-    ticks.push([px(v), centre ? 4 : 6, 1, centre ? 8 : 4]);
+    const center = i % 10 === 5;
+    ticks.push([px(v), center ? 4 : 6, 1, center ? 8 : 4]);
   }
   scale.push(bars(ticks, fill(p.ink, 0.35)));
   scale.push(bars(l.edges.map(e => {

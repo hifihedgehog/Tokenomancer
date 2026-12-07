@@ -178,3 +178,16 @@ test('old-format saved state is discarded safely', () => {
   const est = new BucketEstimator('five_hour', { samples: [0.5, 0.5] as any });
   assert.equal(est.sampleCount, 0);
 });
+
+test('a switch to precise readings starts the readings over', () => {
+  const est = new BucketEstimator('seven_day');
+  const ledger = new Ledger();
+  const resetsAt = '2026-12-13T07:00:00Z';
+  est.onReading({ utilization: 3, resetsAt }, 1_000, ledger, 'floor');
+  est.onReading({ utilization: 3, resetsAt }, 61_000, ledger, 'floor');
+  assert.equal(est.toJSON().readings?.length, 2);
+  est.onReading({ utilization: 2.8, resetsAt }, 121_000, ledger, 'floor');
+  const j = est.toJSON();
+  assert.equal(j.precise, true);
+  assert.deepEqual(j.readings, [{ t: 121_000, v: 2.8 }]);
+});

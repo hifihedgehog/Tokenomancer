@@ -97,8 +97,8 @@ export function loupe(l: LoupeVM, W: number): VNode {
   const span = l.to - l.from || 1, x = (p: number) => 1 + ((W - 2) * (clamp(p, l.from, l.to) - l.from)) / span;
   const kids: Child[] = [rect('mid', 2, 10.5, W - 4, 1)];
   for (let k = ceil(l.from * 10 + 1e-6); k < l.to * 10 - 1e-6; k++) {
-    const p = k / 10, centre = abs(((p - l.from) % 1) - 0.5) < 1e-6;
-    if (!l.edges.some(e => abs(e - p) < 1e-6)) kids.push(rect('tenth', x(p) - 0.5, centre ? 6.5 : 8.5, 1, centre ? 9 : 5));
+    const p = k / 10, center = abs(((p - l.from) % 1) - 0.5) < 1e-6;
+    if (!l.edges.some(e => abs(e - p) < 1e-6)) kids.push(rect('tenth', x(p) - 0.5, center ? 6.5 : 8.5, 1, center ? 9 : 5));
   }
   const band = (r: [number, number] | undefined, cls: string, y: number, ht: number, toEnd = false) => {
     if (!r) return null;

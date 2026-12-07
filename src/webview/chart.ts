@@ -28,7 +28,7 @@ export interface FigureParts {
   marks: Child[];                         // inside the plot clip
   over?: Child[];                         // unclipped: axes, labels
   tip?: Tip;
-  note?: string;                          // a message centred over the plot
+  note?: string;                          // a message centered over the plot
   legend: [Key, string][];
   caps: (string | false | undefined)[];
   table?: () => VNode;
@@ -41,7 +41,7 @@ export const officialOf = (l: Lane, vm: ViewModel) => (vm.rounding === 'round' ?
 export const label = (x: number, y: number, s: string, cls = 'lbl', anchor = 'start') =>
   h('text', { class: cls + ' halo', x: f1(x), y: f1(y), 'text-anchor': anchor }, s);
 
-/** Hour labels at the given instants, centred, dropping any that would collide. */
+/** Hour labels at the given instants, centered, dropping any that would collide. */
 export function hourLabels(c: Ctx, ts: number[], X: (t: number) => number, y: number, lo: number, hi: number): Child[] {
   const ls = ts.map(t => axisHour(t, c.vm.fmt)), xs = ts.map(X), keep = fitLabels(xs, ls.map(s => textW(s, 11)), 10, lo, hi);
   return ts.map((_, i) => keep[i] && label(xs[i], y, ls[i], 'axl', 'middle'));

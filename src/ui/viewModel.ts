@@ -191,7 +191,7 @@ export function loupeOf(b: ArtIn, rounding: Rounding): LoupeVM {
     : mode === 'atLeast' ? [atLeast, atLeast]
     : bracket;
   let from = below(ext[0]), to = above(ext[1]);
-  if (to - from > 2) { from = off + Math.round(v - off) - 1; to = from + 2; }   // too wide: centre two brackets on v
+  if (to - from > 2) { from = off + Math.round(v - off) - 1; to = from + 2; }   // too wide: center two brackets on v
   if (mode === 'atLeast' && atLeast - from > 0.7) to = from + 2;
   if (to - from < 1) to = from + 1;
   if (from < lowest) { to += lowest - from; from = lowest; }

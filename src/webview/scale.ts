@@ -77,7 +77,7 @@ export interface Box { x0: number; y0: number; x1: number; y1: number }
 export const overlaps = (a: Box, b: Box, pad = 2) =>
   a.x0 < b.x1 + pad && b.x0 < a.x1 + pad && a.y0 < b.y1 + pad && b.y0 < a.y1 + pad;
 
-/** Keeps centred labels that don't collide, scanning left to right. */
+/** Keeps centered labels that don't collide, scanning left to right. */
 export function fitLabels(xs: number[], widths: number[], gap = 8, lo = -Infinity, hi = Infinity): boolean[] {
   let right = -Infinity;
   return xs.map((x, i) => {

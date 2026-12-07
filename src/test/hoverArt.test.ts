@@ -23,7 +23,7 @@ const rects = (svg: string): Rect[] => [...svg.replace(/<defs>.*<\/defs>/, '').m
   const a: Record<string, string> = Object.fromEntries([...m[1].matchAll(/([a-z-]+)="([^"]*)"/g)].map(x => [x[1], x[2]]));
   return { ...a, x: Number(a.x ?? 0), y: Number(a.y ?? 0), w: Number(a.width), h: Number(a.height) };
 });
-const colours = (svg: string) => new Set([...svg.matchAll(/(?:fill|stroke)="(#[0-9A-Fa-f]+)"/g)].map(m => m[1].toUpperCase()));
+const colors = (svg: string) => new Set([...svg.matchAll(/(?:fill|stroke)="(#[0-9A-Fa-f]+)"/g)].map(m => m[1].toUpperCase()));
 
 // ───────────────────────────── palette and contrast ─────────────────────────────
 
@@ -37,7 +37,7 @@ const THEME_FILES: [string, ThemeKind][] = [
   ['DefaultHighContrast', 'hc-dark'], ['DefaultHighContrastLight', 'hc-light'],
 ];
 
-test('every mark colour has at least 3:1 contrast with each default theme\'s hover background', () => {
+test('every mark color has at least 3:1 contrast with each default theme\'s hover background', () => {
   const dir = path.join(__dirname, '../../test/fixtures/themes');
   for (const [file, kind] of THEME_FILES) {
     const style: string = JSON.parse(fs.readFileSync(path.join(dir, `${file}.json`), 'utf8')).htmlStyle;
@@ -49,7 +49,7 @@ test('every mark colour has at least 3:1 contrast with each default theme\'s hov
   }
 });
 
-test('palette overrides take a hex colour and ignore anything else', () => {
+test('palette overrides take a hex color and ignore anything else', () => {
   assert.equal(palette('dark', { accent: '#FF0000' }).accent, '#FF0000');
   assert.equal(palette('dark', { accent: '#f00' }).accent, '#f00');
   for (const bad of ['red', 'var(--x)', '#12345', '#GGGGGG', '#B4A2FF"/><script>', '' as string]) {
@@ -79,7 +79,7 @@ test('meter: outlined track, fill split around the elapsed marker, hatched proje
     const tone = b.meter.tone === 'crit' ? p.crit : b.meter.tone === 'warn' ? p.warn : p.accent;
     assert.ok(rs.some(r => r.y === 3 && r.fill === tone), `${name} ${t}: fill in its tone`);
     assert.equal(svg.includes('url(#g)'), b.meter.ghost !== undefined && b.meter.ghost[1] > b.meter.ghost[0] + 0.5, `${name} ${t}: ghost`);
-    for (const c of colours(svg)) assert.ok(Object.values(p).map(x => x.toUpperCase()).includes(c), `${name} ${t}: ${c}`);
+    for (const c of colors(svg)) assert.ok(Object.values(p).map(x => x.toUpperCase()).includes(c), `${name} ${t}: ${c}`);
   }
 });
 
@@ -105,7 +105,7 @@ test('Loupe: each state draws its own shape in every theme', () => {
       const s = svg(b);
       assert.ok(s.length <= 2048, `${name} ${t}: ${s.length} B`);
       assert.ok(s.includes(`height="${16 + 2 * LOUPE_PAD}"`), name);
-      for (const c of colours(s)) assert.ok(Object.values(p).map(x => x.toUpperCase()).includes(c), `${name} ${t}: ${c}`);
+      for (const c of colors(s)) assert.ok(Object.values(p).map(x => x.toUpperCase()).includes(c), `${name} ${t}: ${c}`);
     }
     const tick = (s: string) => rects(s).find(r => r.y === 0 && r.h === 16 && r.fill === p.ink && r['fill-opacity'] !== '0.85');
 

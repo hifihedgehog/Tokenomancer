@@ -24,7 +24,11 @@ export class UsageError extends Error {
 }
 
 export function claudeDir(override?: string, env: Record<string, string | undefined> = process.env): string {
-  if (override && override.trim()) return override.trim().replace(/^~(?=$|[\\/])/, os.homedir());
+  if (override && override.trim()) {
+    const o = override.trim();
+    // path.join, so "~/work/.claude" gets one kind of separator on Windows too.
+    return /^~(?=$|[\\/])/.test(o) ? path.join(os.homedir(), o.slice(1)) : o;
+  }
   if (env.CLAUDE_CONFIG_DIR) return env.CLAUDE_CONFIG_DIR;
   return path.join(os.homedir(), '.claude');
 }
@@ -61,15 +65,20 @@ export async function readCredentials(dir: string): Promise<Creds> {
   return creds;
 }
 
-/** Any top-level object with a numeric `utilization` is a limit bucket. */
+/** Any top-level object with a numeric `utilization` is a limit bucket. The
+ *  endpoint also sends `utilization_precise`, to a tenth of a point, and then
+ *  `utilization` is that value rounded up: 0.3 comes as 1 and 2.3 as 3. Read
+ *  as a floor, the whole number set the estimate up to a point too high, so
+ *  the precise value is the reading whenever the endpoint sends one. */
 export function parseBuckets(json: any): Map<string, Reading> {
   const out = new Map<string, Reading>();
   if (!json || typeof json !== 'object') return out;
   for (const [k, v] of Object.entries(json)) {
     const u = (v as any)?.utilization;
     if (typeof u === 'number' && isFinite(u)) {
+      const p = (v as any)?.utilization_precise;
       const r = (v as any)?.resets_at;
-      out.set(k, { utilization: u, resetsAt: typeof r === 'string' ? r : null });
+      out.set(k, { utilization: typeof p === 'number' && isFinite(p) ? p : u, resetsAt: typeof r === 'string' ? r : null });
     }
   }
   return out;

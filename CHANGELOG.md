@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Readings use the endpoint's `utilization_precise` whenever it sends one. The whole number beside it is that value rounded up, so reading it as a floor put the estimate up to a point too high.
+- Every render writes the estimates to `estimate.json` in the extension's shared storage folder, beside `usage.json`, for tools outside VS Code.
+- American spelling throughout.
+
 ## 0.2.0
 
 A redesign of every surface.
@@ -8,7 +14,7 @@ A redesign of every surface.
 - The number of digits now matches the uncertainty: `46.4%` rather than `46.39%` when the ± is 0.2. This replaces the old fixed decimals.
 - A rune shows each limit's state: pinned, counted, loose, calibrating or no reading.
 - A limit that's still calibrating shows as a range (`16–17%`), a loose one as its proven range, and a stale one as a lower bound with its age.
-- Run-out warnings depend on your pace, not on fixed thresholds. Each one comes with an icon and text, so it never relies on colour alone.
+- Run-out warnings depend on your pace, not on fixed thresholds. Each one comes with an icon and text, so it never relies on color alone.
 - Screen-reader labels are added.
 
 **Hover**
@@ -29,7 +35,7 @@ A redesign of every surface.
 
 **Alerts:** at most one notification before a limit runs out, once per window, in the focused window only.
 
-**Look:** a new icon and status glyphs, and colours you can override in your theme.
+**Look:** a new icon and status glyphs, and colors you can override in your theme.
 
 **Fixes**
 - Large histories no longer crash on load (over about 125k events).

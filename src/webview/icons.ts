@@ -29,8 +29,8 @@ export function icon(name: IconName, cls = '', at?: [number, number, number]): V
   return h(at ? 'svg' : 'svg.ic', { ...a, class: cls || null, viewBox: '0 0 16 16' }, h('path', { d: PATHS[name], 'fill-rule': 'evenodd' }));
 }
 
-// The rune's centre mark, on a 16 grid: filled diamond (pinned), hollow (loose), three dots
-// (calibrating; square, as at 10 px they read the same), a dash (empty). Shape carries the state, so it never depends on colour.
+// The rune's center mark, on a 16 grid: filled diamond (pinned), hollow (loose), three dots
+// (calibrating, square because at 10 px they read the same), a dash (empty). Shape carries the state, so it never depends on color.
 const MARK: Record<Rune, string> = {
   pinned: 'M8 3.2 12.8 8 8 12.8 3.2 8z',
   loose: 'M8 3.2 12.8 8 8 12.8 3.2 8zm0 2.1L5.3 8 8 10.7 10.7 8z',

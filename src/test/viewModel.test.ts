@@ -320,7 +320,7 @@ test('Loupe: graded bands clipped to the bounds; one or two brackets wide', () =
   // Bounds straddling an edge: two brackets.
   const two = loupeOf(art({ value: 61.95, sigma: 0.04, lo: 61.9, hi: 62.05 }), 'floor');
   assert.deepEqual([two.from, two.to, two.edges], [61, 63, [61, 62, 63]]);
-  // Too wide: two brackets centred on the value, with overflow marks.
+  // Too wide: two brackets centered on the value, with overflow marks.
   const wide = loupeOf(art({ state: 'counted', value: 22.3, sigma: 0.8, lo: 20.2, hi: 24.9, official: 20, bracket: [20, 21] }), 'floor');
   assert.deepEqual([wide.from, wide.to, wide.overL, wide.overR], [21, 23, true, true]);
   assert.deepEqual(wide.band2, [21, 23]);

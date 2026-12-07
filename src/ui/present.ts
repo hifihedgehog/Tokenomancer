@@ -43,7 +43,7 @@ const FAMILIES = new Set(['fable', 'mythos', 'opus', 'sonnet', 'haiku']);
 const DROPPED = new Set(['seven', 'day', 'five', 'hour', 'oauth']);
 
 /** "seven_day_oauth_apps" → "Apps", "extra_usage" → "Extra usage"; at most 12 characters. */
-export function humanise(key: string): string {
+export function humanize(key: string): string {
   const words = key.split('_').filter(w => w && !DROPPED.has(w.toLowerCase()));
   if (!words.length) return key;
   const s = words.join(' ');
@@ -56,7 +56,7 @@ export interface Labels { short: string; long: string; spoken: string }
 export function labels(key: string): Labels {
   if (key === 'five_hour') return { short: '5h', long: '5-hour', spoken: 'five-hour' };
   if (key === 'seven_day') return { short: 'wk', long: 'Weekly', spoken: 'weekly' };
-  const name = humanise(key);
+  const name = humanize(key);
   // Model names are proper nouns; anything else reads as a common noun.
   const said = FAMILIES.has(name.split(' ')[0].toLowerCase()) ? name : name.toLowerCase();
   if (key.startsWith('seven_day_')) return { short: `${name} wk`, long: `${name} weekly`, spoken: `${said} weekly` };

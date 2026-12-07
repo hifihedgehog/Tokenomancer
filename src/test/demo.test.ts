@@ -28,7 +28,7 @@ async function readAt(s: ReturnType<typeof boot>, t: number) {
   return { out, res };
 }
 
-test('demoNow honours TOKENOMANCER_DEMO_NOW', () => {
+test('demoNow honors TOKENOMANCER_DEMO_NOW', () => {
   assert.equal(demoNow({ TOKENOMANCER_DEMO_NOW: '2026-10-22T13:12:00+01:00' }), NOW);
   for (const env of [{}, { TOKENOMANCER_DEMO_NOW: '' }, { TOKENOMANCER_DEMO_NOW: 'soon' }]) {
     const t = demoNow(env);

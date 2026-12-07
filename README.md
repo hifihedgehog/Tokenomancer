@@ -14,7 +14,7 @@ Claude's usage meters move in whole percentages. Tokenomancer reads between them
 | | |
 |---|---|
 | **Hundredths with a ±** | Each limit is estimated between Anthropic's whole-number readings. Tokenomancer shows only the digits its uncertainty supports, such as `46.4%` rather than `46.39%` when the ± is 0.2. |
-| **Pinned, counted, loose or calibrating** | A rune and a word say how settled each number is. None of these states relies on colour alone. |
+| **Pinned, counted, loose or calibrating** | A rune and a word say how settled each number is. None of these states relies on color alone. |
 | **Pace and run-out time** | "5-hour runs out ~14:20 — 40m before it resets." The countdown to the next 1% comes from your own pace. |
 | **The limit that binds first** | The hover and dashboard rank your limits, so you can see which one will stop you. |
 | **A dashboard** | Shows the whole window with a projection, a close-up of the estimate tightening at each official tick, and where your points went by model and token type. |
@@ -106,7 +106,7 @@ The **Claude Usage** view in the Explorer shows a compact dashboard. You can dra
 | `tokenomancer.claudeDir` | `""` | Claude Code's folder, if not `~/.claude` |
 | `tokenomancer.priceOverrides` | `{}` | Starting weights per model |
 
-You can recolour the accent with `workbench.colorCustomizations`: `tokenomancer.accent`, `tokenomancer.warning` and `tokenomancer.critical`.
+You can recolor the accent with `workbench.colorCustomizations`: `tokenomancer.accent`, `tokenomancer.warning` and `tokenomancer.critical`.
 
 ## Install
 

@@ -86,7 +86,7 @@ export class Model {
     this.history.prune(this.now() - HORIZON_MS);
   }
 
-  /** Estimate for one bucket, memoised until the ledger, readings or the minute change. */
+  /** Estimate for one bucket, memoized until the ledger, readings or the minute change. */
   estimate(key: string, rounding: UiConfig['rounding']): Estimate | undefined {
     const est = this.estimators.get(key);
     if (!est) return undefined;

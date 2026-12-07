@@ -180,7 +180,7 @@ test('rows follow the status bar: shown limits first, with a note when it shows 
   assert.ok(!all.includes('Status bar shows'));
 });
 
-test('urgent rows carry the attention codicon, not colour alone', () => {
+test('urgent rows carry the attention codicon, not color alone', () => {
   const md = hoverMarkdown(build([e.urgent5, e.pinnedWk]), 'dark');
   assert.ok(md.includes('<span class="codicon codicon-warning" style="color:var(--vscode-editorWarning-foreground);"></span>&nbsp;5-hour'));
   const lim = hoverMarkdown(build([e.limit5, e.pinnedWk]), 'dark');

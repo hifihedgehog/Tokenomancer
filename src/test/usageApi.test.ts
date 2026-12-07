@@ -17,6 +17,15 @@ test('parses every bucket with a numeric utilization', () => {
   assert.equal(b.get('omelette_promotional')!.resetsAt, null);
 });
 
+test('takes utilization_precise as the reading: the whole number beside it is that value rounded up', () => {
+  const b = parseBuckets({
+    seven_day: { utilization: 3, utilization_precise: 2.3, resets_at: '2026-12-13T07:00:00Z' },
+    five_hour: { utilization: 1, resets_at: null },
+  });
+  assert.equal(b.get('seven_day')?.utilization, 2.3);
+  assert.equal(b.get('five_hour')?.utilization, 1);
+});
+
 test('labels and formatting', () => {
   assert.equal(label('five_hour'), '5h');
   assert.equal(label('seven_day'), 'wk');

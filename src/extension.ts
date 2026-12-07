@@ -1,7 +1,8 @@
 import * as vscode from 'vscode';
+import * as fs from 'fs';
 import * as path from 'path';
 import { LogTailer } from './logReader';
-import { BucketPersist } from './estimator';
+import { BucketPersist, windowLengthMs } from './estimator';
 import { fetchUsage } from './usageApi';
 import { Config, changeKind, normalizeConfig } from './config';
 import { SharedPoller, SharedReading } from './poller';
@@ -212,6 +213,33 @@ class Tokenomancer implements vscode.Disposable {
     this.setContext('tokenomancer.sample', !!this.sample);
     this.setContext('tokenomancer.signedIn', this.fresh.error?.kind !== 'no-credentials');
     this.setContext('tokenomancer.calibrated', vm.buckets.some(b => b.calib.samples > 0));
+    this.writeEstimates();
+  }
+
+  /** The estimates behind the status bar, for tools outside VS Code: shared/estimate.json,
+   *  rewritten on every render. The sample scenario writes nothing. */
+  private writeEstimates() {
+    if (this.sample) return;
+    const buckets: Record<string, unknown> = {};
+    for (const k of this.real.estimators.keys()) {
+      if (windowLengthMs(k) === undefined) continue;
+      const e = this.real.estimate(k, this.cfg.rounding);
+      if (!e) continue;
+      buckets[k] = {
+        value: e.value, sigma: e.sigma ?? null, lo: e.lo ?? null, hi: e.hi ?? null,
+        kind: e.kind, official: e.official, resetsAt: e.resetsAt ?? null,
+      };
+    }
+    const file = path.join(this.shared, 'estimate.json');
+    const tmp = `${file}.${process.pid}.tmp`;
+    try {
+      fs.mkdirSync(this.shared, { recursive: true });
+      fs.writeFileSync(tmp, JSON.stringify({ v: 1, t: Date.now(), lastOkAt: this.fresh.lastOkAt ?? null, buckets }));
+      fs.renameSync(tmp, file); // a reader holding the file can block this on Windows: the next render tries again
+    } catch (e: any) {
+      this.log.debug(`estimate.json not written: ${e?.message ?? e}`);
+      try { fs.unlinkSync(tmp); } catch { /* already gone */ }
+    }
   }
 
   private setContext(key: string, value: unknown) {

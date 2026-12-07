@@ -17,7 +17,7 @@ export function themeKind(): ThemeKind {
   }
 }
 
-/** Hex overrides for our contributed colours from workbench.colorCustomizations, so the hover art follows them. */
+/** Hex overrides for our contributed colors from workbench.colorCustomizations, so the hover art follows them. */
 export function colorOverrides(): Partial<Palette> {
   const all = vscode.workspace.getConfiguration('workbench').get<Record<string, unknown>>('colorCustomizations') ?? {};
   const themeName = vscode.workspace.getConfiguration('workbench').get<string>('colorTheme');

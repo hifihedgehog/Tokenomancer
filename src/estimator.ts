@@ -185,7 +185,7 @@ export class BucketEstimator {
     const good = S.filter((_, i) => wt[i] >= 0.5 * Math.max(...wt));
     const wpp = median((good.length >= 3 ? good : S).map(smp => sumZ(smp.z) / smp.d))!;
     // Ridge regression for multiplicative corrections g_k:
-    //   d_i ≈ Σ_k (z_ik / wpp) g_k,  penalising λ Σ_k (g_k − s)²  with a free common scale s.
+    //   d_i ≈ Σ_k (z_ik / wpp) g_k,  penalizing λ Σ_k (g_k − s)²  with a free common scale s.
     // Factors with little data follow the shared scale instead of staying at API prices.
     const keys = [...new Set(S.flatMap(s => Object.keys(s.z)))].sort();
     const n = keys.length;
@@ -260,14 +260,18 @@ export class BucketEstimator {
   onReading(r: Reading, now: number, ledger: Ledger, rounding: Rounding = 'floor') {
     const v = r.utilization;
     const st = this.st;
+    const wasPrecise = !!st.precise;
     if (!isInt(v)) st.precise = true;
+    // Whole-number readings bound a point-wide range, so they say nothing exact
+    // about the decimals that follow them: the switch starts the readings over.
+    const becamePrecise = !!st.precise && !wasPrecise;
     const shift = !st.precise && rounding === 'round' ? -0.5 : 0; // a tick to N means crossing N-0.5
 
     const prev = st.lastOfficial;
     const prevAt = st.lastPollAt;
     const resetChanged = !!(st.resetsAt && r.resetsAt && Math.abs(Date.parse(st.resetsAt) - Date.parse(r.resetsAt)) > 60_000);
 
-    if (prev === undefined || prevAt === undefined || resetChanged || v < prev - 0.5) {
+    if (prev === undefined || prevAt === undefined || resetChanged || becamePrecise || v < prev - 0.5) {
       // First reading, or a new window: calibration stays, readings don't.
       st.readings = [];
       st.calStart = undefined;

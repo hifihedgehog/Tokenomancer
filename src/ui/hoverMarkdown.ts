@@ -1,6 +1,6 @@
 // The status-bar hover (§4), as the source of a MarkdownString with supportHtml.
 // It keeps to the subset VS Code 1.90 renders: table/tr/td(align), span with a
-// codicon class or a colour style, img, b, small, code, br, p. Every dynamic
+// codicon class or a color style, img, b, small, code, br, p. Every dynamic
 // string sits in a block of raw HTML and goes through htmlEscape, so each has one
 // escaping context; only static text (links, the sample line) is Markdown.
 // Lines are wrapped by hand to stay under ~480 px, because the hover lifts its
@@ -42,8 +42,8 @@ export function wrap(text: string, width = LINE, first = width): string {
 }
 
 const desc = (html: string) => (html ? `<span style="color:var(--vscode-descriptionForeground);">${html}</span>` : '');
-const icon = (id: string, colour?: string) =>
-  `<span class="codicon codicon-${id}"${colour ? ` style="color:var(--vscode-${colour});"` : ''}></span>`;
+const icon = (id: string, color?: string) =>
+  `<span class="codicon codicon-${id}"${color ? ` style="color:var(--vscode-${color});"` : ''}></span>`;
 const nb = (s: string) => htmlEscape(s).replace(/ /g, '&nbsp;');   // a cell that never wraps
 
 /** The row's shape: the attention codicon when urgent, otherwise the state's rune. */
@@ -167,7 +167,7 @@ const ACTIONS = '[$(graph-line) Dashboard](command:tokenomancer.openDashboard) �
   + '[$(output) Report](command:tokenomancer.showDetails) · [$(copy) Copy](command:tokenomancer.copySummary) · '
   + '[$(gear)](command:tokenomancer.openSettings "Settings")';
 
-/** The hover's Markdown source. `theme` picks the baked art palette; `overrides` are the user's hex colours. */
+/** The hover's Markdown source. `theme` picks the baked art palette, and `overrides` are the user's hex colors. */
 export function hoverMarkdown(vm: ViewModel, theme: ThemeKind, overrides?: Partial<Palette>): string {
   const p = palette(theme, overrides);
   const blocks: string[] = [];

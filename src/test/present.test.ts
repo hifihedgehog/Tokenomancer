@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  atLeastText, bracketOf, bracketText, captionText, digitsFor, displayValue, evenText, freshOf, headline, humanise, keyOrder,
+  atLeastText, bracketOf, bracketText, captionText, digitsFor, displayValue, evenText, freshOf, headline, humanize, keyOrder,
   labels, looseText, paceText, pmText, reasonText, roundClock, spoken, spokenAge, spokenValue, staleAfterMs, stateOf,
   stateTip, valueText, verdictText, ValueIn,
 } from '../ui/present';
@@ -110,11 +110,11 @@ test('labels: the §3.2.1 table', () => {
   ];
   for (const [key, short, long, said] of table) assert.deepEqual(labels(key), { short, long, spoken: said }, key);
   // A 20-character name is capped at 12, the ellipsis replacing the 12th.
-  assert.equal(humanise('seven_day_abcdefghijklmnopqrst'), 'Abcdefghijk…');
-  assert.equal(humanise('seven_day_abcdefghijklmnopqrst').length, 12);
+  assert.equal(humanize('seven_day_abcdefghijklmnopqrst'), 'Abcdefghijk…');
+  assert.equal(humanize('seven_day_abcdefghijklmnopqrst').length, 12);
   assert.equal(labels('seven_day_abcdefghijklmnopqrst').short, 'Abcdefghijk… wk');
   assert.equal(labels('omelette_promotional').long, 'Omelette pr…');
-  assert.equal(humanise('seven_day_twelve_chars'), 'Twelve chars');
+  assert.equal(humanize('seven_day_twelve_chars'), 'Twelve chars');
   assert.equal(label('seven_day_fable'), 'Fable wk');
 });
 

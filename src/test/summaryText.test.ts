@@ -20,7 +20,7 @@ test('loose copies its range, a limit its reset, a reset window says so', () => 
     'Claude usage at 13:12 — 5-hour new window (reset) · via Tokenomancer');
 });
 
-test('sample data and stale numbers are labelled, so a pasted number never claims too much', () => {
+test('sample data and stale numbers are labeled, so a pasted number never claims too much', () => {
   assert.equal(summaryText(build([e.pinnedWk], { sample: true, fresh: { lastOkAt: NOW - 20 * MIN } })),
     'Claude usage at 13:12 (sample data) — Weekly ≥61.1% (last known) · official numbers read 20 min ago · via Tokenomancer');
 });

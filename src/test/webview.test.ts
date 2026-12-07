@@ -67,7 +67,7 @@ for (const f of FIXTURES) for (const surface of ['panel', 'view'] as const) {
         assert.ok(ids.has(t.p['aria-describedby']), 'and a description that exists');
       }
       const panel = tree.find(n => n.p.role === 'tabpanel');
-      assert.ok(panel && ids.has(panel.p['aria-labelledby']), 'the detail is labelled by its tab');
+      assert.ok(panel && ids.has(panel.p['aria-labelledby']), 'the detail is labeled by its tab');
       for (const chart of tree.filter(n => n.p.role === 'group')) {
         assert.equal(chart.p['aria-roledescription'], 'chart');
         assert.ok(String(chart.p['aria-label']).length > 20);

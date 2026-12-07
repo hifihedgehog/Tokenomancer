@@ -2,7 +2,7 @@
   "name": "tokenomancer",
   "displayName": "Tokenomancer — Claude Usage to the Hundredth",
   "description": "Claude plan usage to the hundredth of a percent, with an honest ± and a clear pinned or loose state, in your status bar. 5-hour, weekly and Fable limits, pace and run-out time, calibrated from your Claude Code logs.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "local",
   "license": "MIT",
   "repository": {
